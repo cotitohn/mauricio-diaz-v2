@@ -57,7 +57,7 @@ services:
       outcome: >-
         Mauricio Diaz offers AI agent services within the engagement, with human
         review.
-  marginNote: Provisional copy — Mau approval pending.
+  marginNote: Three confirmed services.
 howWork:
   id: trabajo
   title: How Mauricio Diaz works
@@ -68,7 +68,7 @@ howWork:
     - >-
       Mauricio Diaz is responsible for the outcome: there is no live feed, fake
       console, or unconfirmed team roles.
-  marginNote: Review metaphor in the layout, not real telemetry.
+  marginNote: A human reviews each delivery.
 stack:
   id: stack
   title: Stack by delivery layer
@@ -99,7 +99,7 @@ education:
     Mauricio Diaz completed a BTP in Computer Science and a one-year certificate from
     a programming academy, with solid knowledge of backend, databases, and frontend.
     School names are not published.
-  marginNote: Institutions not published — see docs/pendientes.md.
+  marginNote: Institutions not published.
 confidentiality:
   id: confidencialidad
   title: Confidentiality
@@ -146,7 +146,7 @@ faq:
         A BTP in Computer Science and a one-year certificate from a programming academy.
         He states solid knowledge of backend, databases, and frontend. School names are
         not published here.
-  marginNote: Provisional FAQ — Mau approval pending.
+  marginNote: Answers from verified facts.
 quickFacts:
   id: datos
   title: Quick facts
@@ -183,7 +183,7 @@ quickFacts:
     - label: Studio portfolio
       value: 'https://cotitohn.github.io/'
       link: 'https://cotitohn.github.io/'
-  marginNote: Single source of truth in src/content/landing/.
+  marginNote: PLACEHOLDER_BUILD
 contact:
   id: contacto
   title: Contact
@@ -194,7 +194,7 @@ contact:
   noScheduleNote: No schedule is published.
   messagePreviewLabel: Message that opens in WhatsApp
   messagePreview: '«Hello Mauricio Diaz, I want to talk about a project or consulting.»'
-  marginNote: The only primary CTA on the page.
+  marginNote: Published channel — WhatsApp.
 footer:
   studioLinkLabel: CotitoHN
   updatedLabel: Updated on

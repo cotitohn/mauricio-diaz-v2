@@ -57,7 +57,7 @@ services:
       outcome: >-
         Mauricio Diaz ofrece servicios con agentes de IA dentro del encargo, con
         revisión humana.
-  marginNote: Redacción provisional — visto bueno de Mau pendiente.
+  marginNote: Tres servicios confirmados.
 howWork:
   id: trabajo
   title: Cómo trabaja Mauricio Diaz
@@ -68,7 +68,7 @@ howWork:
     - >-
       La responsabilidad del resultado es de Mauricio Diaz: no hay feed en vivo,
       ni consola falsa, ni roles de equipo no confirmados.
-  marginNote: Metáfora de revisión en el diseño, no telemetría real.
+  marginNote: Un humano revisa cada entrega.
 stack:
   id: stack
   title: Stack por capa de entrega
@@ -102,7 +102,7 @@ education:
     Mauricio Diaz cursó un BTP en Informática y un certificado de una academia de
     programadores de un año, con conocimientos sólidos de backend, bases de
     datos y frontend. Los nombres de las instituciones no están publicados.
-  marginNote: Instituciones sin publicar — ver docs/pendientes.md.
+  marginNote: Instituciones no publicadas.
 confidentiality:
   id: confidencialidad
   title: Confidencialidad
@@ -149,7 +149,7 @@ faq:
         BTP en Informática y un certificado de una academia de programadores de un
         año. Declara conocimientos sólidos de backend, bases de datos y frontend. Los
         nombres de las instituciones no están publicados aquí.
-  marginNote: FAQ provisionales — visto bueno de Mau pendiente.
+  marginNote: Respuestas con datos verificados.
 quickFacts:
   id: datos
   title: Datos rápidos
@@ -186,7 +186,7 @@ quickFacts:
     - label: Portafolio del estudio
       value: 'https://cotitohn.github.io/'
       link: 'https://cotitohn.github.io/'
-  marginNote: Una fuente de verdad en src/content/landing/.
+  marginNote: PLACEHOLDER_BUILD
 contact:
   id: contacto
   title: Contacto
@@ -197,7 +197,7 @@ contact:
   noScheduleNote: No hay un horario publicado.
   messagePreviewLabel: Mensaje que se abre en WhatsApp
   messagePreview: '«Hola Mauricio Diaz, quiero hablar de un proyecto o de consultoría.»'
-  marginNote: CTA principal único de la página.
+  marginNote: Canal publicado — WhatsApp.
 footer:
   studioLinkLabel: CotitoHN
   updatedLabel: Actualizado el
