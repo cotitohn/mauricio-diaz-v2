@@ -128,27 +128,29 @@ Concreto; el nombre «Mauricio Diaz» en frases citables solas. Prohibido copy g
 
 ## Checklist anti-slop (10 señales)
 
-Marcar en el PR 6 de QA; en este PR solo se documenta el criterio.
+Marcado en **PR 6 (QA)** según `docs/qa.md` (QA inicial en producción `040e592` + re-verificación de bloqueantes en build local).
 
-| # | Señal | Cumplimiento esperado en v2 |
-| --- | --- | --- |
-| 1 | Degradado índigo-violeta, glow, orbes | No |
-| 2 | Inter/Roboto/Arial/sistema como principal | No |
-| 3 | Hero centrado con píldora «Nuevo» y dos CTAs | No; un CTA WhatsApp |
-| 4 | Triplete de cards idénticas | No; bloques desiguales |
-| 5 | Glass decorativo, oscuro por cliché | No |
-| 6 | Emojis o iconos de línea como UI | No |
-| 7 | Defaults shadcn/Tailwind visibles | No; tokens propios |
-| 8 | ETIQUETAS 01/02/03, fade-up en todo | No |
-| 9 | Copy genérico | No; hechos de `docs/insumos.md` |
-| 10 | Prueba de intercambio fallida | No (ver abajo) |
+| # | Señal | Cumplimiento esperado en v2 | Resultado QA (PR 6) |
+| --- | --- | --- | --- |
+| 1 | Degradado índigo-violeta, glow, orbes | No | **Pasa** — paleta OKLCH cálida, sin aurora ni orbes (`docs/qa.md` §10) |
+| 2 | Inter/Roboto/Arial/sistema como principal | No | **Pasa** — Fraunces, Recursive, Fragment Mono |
+| 3 | Hero centrado con píldora «Nuevo» y dos CTAs | No; un CTA WhatsApp | **Pasa** |
+| 4 | Triplete de cards idénticas | No; bloques desiguales | **Pasa** (servicios desiguales, sin íconos) |
+| 5 | Glass decorativo, oscuro por cliché | No | **Pasa** |
+| 6 | Emojis o iconos de línea como UI | No | **Pasa** |
+| 7 | Defaults shadcn/Tailwind visibles | No; tokens propios | **Pasa** (matiz menor en `--radius-md`) |
+| 8 | ETIQUETAS 01/02/03, fade-up en todo | No | **Pasa** |
+| 9 | Copy genérico | No; hechos de `docs/insumos.md` | **Pasa** |
+| 10 | Prueba de intercambio fallida | No (ver abajo) | **Pasa justito** — concepto anclado al pase de revisión |
+
+**Interacción firma (criterio transversal del checklist):** **Pasa** tras corrección CSS y verificación Playwright (`docs/qa.md` §11 B1).
 
 ## Prueba de intercambio
 
 **Criterio:** si se sustituye «Mauricio Diaz» por otro profesional genérico, ¿el concepto sigue teniendo sentido?
 
 - **Pase de revisión:** encaja con ingeniero de producto que entrega y revisa; **no** encaja con un diseñador gráfico aleatorio ni con un portfolio «dark SaaS» genérico → **aprobada en concepto**.
-- **Validación visual:** pendiente de completar en el **PR final (QA)** con capturas Playwright y revisión humana de Mau/Goji. Estado: **por completar en el PR 6**.
+- **Validación visual (PR 6):** según `docs/qa.md` §10 y capturas del QA inicial — el hero solo no basta; **gutter de revisión, notas al margen y resaltado al scroll** distinguen la pieza. Juicio: **pasa justito** (no es inconfundible cambiando solo el monograma, pero la metáfora de revisión sí se lee en el primer pantallazo en escritorio). Revisión humana Mau/Goji sigue recomendada antes de fase canónica.
 
 ## Contenido real que falta
 
