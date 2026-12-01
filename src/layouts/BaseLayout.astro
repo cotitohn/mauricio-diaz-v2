@@ -4,14 +4,36 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import frauncesLatinExt from '../assets/fonts/fraunces-latin-ext.woff2';
 
+interface NavSection {
+	href: string;
+	label: string;
+}
+
 interface Props {
 	lang: 'es' | 'en' | 'x';
 	title: string;
 	preloadDisplayFont?: boolean;
+	skipLabel?: string;
+	contactHref?: string;
+	contactLabel?: string;
+	navSections?: NavSection[];
 }
 
-const { lang, title, preloadDisplayFont = false } = Astro.props;
+const {
+	lang,
+	title,
+	preloadDisplayFont = false,
+	skipLabel = lang === 'en' ? 'Skip to content' : 'Saltar al contenido',
+	contactHref = '#contacto',
+	contactLabel = lang === 'en' ? 'Contact' : 'Contacto',
+	navSections = [],
+} = Astro.props;
+
 const htmlLang = lang === 'x' ? 'es' : lang;
+const base = import.meta.env.BASE_URL;
+const otherLocale = lang === 'es' ? 'en' : lang === 'en' ? 'es' : null;
+const otherHref = otherLocale ? `${base}${otherLocale}/` : null;
+const themeColor = 'oklch(0.17 0.012 55)';
 ---
 
 <!doctype html>
@@ -21,6 +43,7 @@ const htmlLang = lang === 'x' ? 'es' : lang;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex, follow" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content={themeColor} />
 		<title>{title}</title>
 		{preloadDisplayFont && (
 			<link rel="preload" href={frauncesLatinExt} as="font" type="font/woff2" crossorigin />
@@ -28,26 +51,63 @@ const htmlLang = lang === 'x' ? 'es' : lang;
 	</head>
 	<body>
 		<div class="page-shell">
-			<a class="skip-link" href="#contenido">
-				{lang === 'en' ? 'Skip to content' : 'Saltar al contenido'}
-			</a>
+			<a class="skip-link" href="#contenido">{skipLabel}</a>
 			<header class="site-header">
 				<div class="site-header__inner">
-					<span class="site-header__label" style="font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted);">
-						Mauricio Diaz
-					</span>
+					<div class="site-header__brand">
+						<span class="site-header__name">Mauricio Diaz</span>
+						{
+							otherHref && otherLocale && (
+								<nav class="site-header__langs" aria-label={lang === 'en' ? 'Language' : 'Idioma'}>
+									<a
+										class:list={['lang-link', lang === 'es' && 'lang-link--active']}
+										href={`${base}es/`}
+										hreflang="es"
+										lang="es"
+										aria-current={lang === 'es' ? 'page' : undefined}
+									>
+										ES
+									</a>
+									<a
+										class:list={['lang-link', lang === 'en' && 'lang-link--active']}
+										href={`${base}en/`}
+										hreflang="en"
+										lang="en"
+										aria-current={lang === 'en' ? 'page' : undefined}
+									>
+										EN
+									</a>
+								</nav>
+							)
+						}
+					</div>
+					{
+						navSections.length > 0 && (
+							<nav class="site-header__nav" aria-label={lang === 'en' ? 'Sections' : 'Secciones'}>
+								<ul class="site-header__nav-list">
+									{
+										navSections.map((item) => (
+											<li>
+												<a href={item.href}>{item.label}</a>
+											</li>
+										))
+									}
+									<li>
+										<a class="site-header__contact" href={contactHref}>
+											{contactLabel}
+										</a>
+									</li>
+								</ul>
+							</nav>
+						)
+					}
 				</div>
 			</header>
 			<main class="site-main" id="contenido">
-				<div class="site-main__inner">
+				<div class="site-main__inner site-main__inner--doc">
 					<slot />
 				</div>
 			</main>
-			<footer class="site-footer">
-				<div class="site-footer__inner">
-					<small>v2 · revisión</small>
-				</div>
-			</footer>
 		</div>
 	</body>
 </html>

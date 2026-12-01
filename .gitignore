@@ -1,5 +1,6 @@
 # build output
 dist/
+public/monogram.svg
 # generated types
 .astro/
 

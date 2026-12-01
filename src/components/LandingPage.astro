@@ -1,0 +1,219 @@
+---
+import ReviewSection from './ReviewSection.astro';
+import type { BitacoraEntry, BuildGithubMeta } from '../lib/github';
+import { resolveLandingCopy } from '../lib/landing-content';
+import { whatsappHref } from '../lib/site';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	entry: CollectionEntry<'landing'>;
+	monogramSrc: string;
+	githubMeta: BuildGithubMeta;
+	bitacora: BitacoraEntry[];
+	buildDate: string;
+}
+
+const { entry, monogramSrc, githubMeta, bitacora, buildDate } = Astro.props;
+const c = resolveLandingCopy(entry, githubMeta, bitacora.length);
+const locale = c.locale;
+const wa = whatsappHref(locale);
+const marginAria = locale === 'es' ? 'Nota de revisión' : 'Review note';
+const base = import.meta.env.BASE_URL;
+---
+
+<article class="landing-doc">
+	<ReviewSection id="hero" margin={c.hero.marginNote} ariaLabel={marginAria}>
+		<header class="hero">
+			<div class="hero__grid">
+				<div class="hero__copy">
+					<h1 class="hero__name">{c.hero.name}</h1>
+					<p class="hero__role">{c.hero.jobTitle}</p>
+					<p class="hero__lead">{c.hero.lead}</p>
+					<a class="cta-whatsapp" href={wa}>
+						<span class="cta-whatsapp__label">{c.hero.ctaLabel}</span>
+						<span class="cta-whatsapp__detail">{c.hero.phoneDisplay}</span>
+					</a>
+					<p class="hero__seeking">{c.hero.seeking}</p>
+				</div>
+				<figure class="hero__monogram">
+					<img
+						src={monogramSrc}
+						alt={locale === 'es' ? 'Monograma MD de Mauricio Diaz' : 'Mauricio Diaz MD monogram'}
+						width="256"
+						height="256"
+						loading="eager"
+						decoding="async"
+					/>
+				</figure>
+			</div>
+		</header>
+	</ReviewSection>
+
+	<ReviewSection id={c.services.id} margin={c.services.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.services.title}</h2>
+		<p class="section-intro">{c.services.intro}</p>
+		<div class="service-blocks">
+			{
+				c.services.items.map((item, index) => (
+					<article class:list={['service-block', index === 1 && 'service-block--lead']}>
+						<h3 class="service-block__title">{item.title}</h3>
+						<p class="field">
+							<span class="field__k">{locale === 'es' ? 'Problema' : 'Problem'}</span>
+							{item.problem}
+						</p>
+						<p class="field">
+							<span class="field__k">{locale === 'es' ? 'Resultado' : 'Outcome'}</span>
+							{item.outcome}
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</ReviewSection>
+
+	<ReviewSection id={c.howWork.id} margin={c.howWork.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.howWork.title}</h2>
+		{c.howWork.paragraphs.map((p) => (
+			<p class="prose">{p}</p>
+		))}
+	</ReviewSection>
+
+	<ReviewSection id={c.stack.id} margin={c.stack.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.stack.title}</h2>
+		<p class="section-intro">{c.stack.intro}</p>
+		<ol class="stack-layers">
+			{
+				c.stack.layers.map((layer, index) => (
+					<li class:list={['stack-layer', index === 0 && 'stack-layer--wide', index === 1 && 'stack-layer--mid']}>
+						<p class="stack-layer__label">{layer.label}</p>
+						<h3 class="stack-layer__title">{layer.title}</h3>
+						<p class="prose">{layer.body}</p>
+					</li>
+				))
+			}
+		</ol>
+	</ReviewSection>
+
+	<ReviewSection id={c.education.id} margin={c.education.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.education.title}</h2>
+		<p class="prose">{c.education.body}</p>
+	</ReviewSection>
+
+	<ReviewSection id={c.confidentiality.id} margin={c.confidentiality.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.confidentiality.title}</h2>
+		<p class="prose">{c.confidentiality.body}</p>
+	</ReviewSection>
+
+	{
+		bitacora.length > 0 && (
+			<ReviewSection id={c.bitacora.id} margin={c.bitacora.marginNote} ariaLabel={marginAria}>
+				<h2 class="section-title">{c.bitacora.title}</h2>
+				<p class="section-intro">{c.bitacora.intro}</p>
+				<p class="prose bitacora__note">{c.bitacora.notClientCases}</p>
+				<ul class="bitacora-list">
+					{bitacora.map((item) => (
+						<li class="bitacora-item">
+							<h3 class="bitacora-item__title">{item.title}</h3>
+							<p class="prose">
+								{locale === 'es' ? 'Descripción publicada en GitHub:' : 'Description on GitHub:'}{' '}
+								{item.description}
+							</p>
+							<p class="prose break-urls">
+								{locale === 'es' ? 'Repositorio:' : 'Repository:'}{' '}
+								<a href={item.repoUrl}>{item.repoUrl}</a>
+							</p>
+							{item.pagesUrl && (
+								<p class="prose break-urls">
+									GitHub Pages: <a href={item.pagesUrl}>{item.pagesUrl}</a>
+								</p>
+							)}
+							<p class="bitacora-item__date">
+								{locale === 'es' ? 'Último push:' : 'Last push:'}{' '}
+								<time datetime={item.lastPush}>{item.lastPush}</time>
+							</p>
+						</li>
+					))}
+				</ul>
+			</ReviewSection>
+		)
+	}
+
+	<ReviewSection id={c.faq.id} margin={c.faq.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.faq.title}</h2>
+		<p class="section-intro">{c.faq.intro}</p>
+		<div class="faq-list">
+			{
+				c.faq.items.map((item) => (
+					<details class="faq-item" open>
+						<summary>{item.question}</summary>
+						<p class="prose">{item.answer}</p>
+					</details>
+				))
+			}
+		</div>
+	</ReviewSection>
+
+	<ReviewSection id={c.quickFacts.id} margin={c.quickFacts.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.quickFacts.title}</h2>
+		<p class="section-intro">{c.quickFacts.intro}</p>
+		<dl class="facts">
+			{
+				c.quickFacts.rows.map((row) => (
+					<div class="facts__row">
+						<dt>{row.label}</dt>
+						<dd class="break-urls">
+							{row.link ? <a href={row.link}>{row.value}</a> : row.value}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</ReviewSection>
+
+	<ReviewSection id={c.contact.id} margin={c.contact.marginNote} ariaLabel={marginAria}>
+		<h2 class="section-title">{c.contact.title}</h2>
+		<p class="section-intro">{c.contact.lead}</p>
+		<p class="contact-phone">{c.contact.phoneDisplay}</p>
+		<a class="cta-whatsapp" href={wa}>
+			<span class="cta-whatsapp__label">{c.contact.ctaLabel}</span>
+			<span class="cta-whatsapp__detail">WhatsApp</span>
+		</a>
+		<p class="prose muted">{c.contact.noEmailNote}</p>
+		<p class="prose muted">{c.contact.noScheduleNote}</p>
+		<p class="message-preview">
+			<span class="message-preview__label">{c.contact.messagePreviewLabel}</span>
+			{c.contact.messagePreview}
+		</p>
+	</ReviewSection>
+</article>
+
+<footer class="doc-footer">
+	<nav class="doc-footer__links" aria-label={locale === 'es' ? 'Perfiles' : 'Profiles'}>
+		<a href="https://www.linkedin.com/in/mauriciodiazhn/" rel="me">LinkedIn</a>
+		<a href="https://github.com/cotitohn" rel="me">GitHub</a>
+		<a href="https://cotitohn.github.io/">{c.footer.studioLinkLabel}</a>
+	</nav>
+	<nav class="doc-footer__langs" aria-label={c.footer.langLabel}>
+		<a href={`${base}es/`} hreflang="es" lang="es" aria-current={locale === 'es' ? 'page' : undefined}>
+			Español
+		</a>
+		<a href={`${base}en/`} hreflang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}>
+			English
+		</a>
+	</nav>
+	<p class="doc-footer__revision break-urls">{c.footer.revisionNote}</p>
+	<p class="doc-footer__meta">
+		{c.footer.updatedLabel} <time datetime={buildDate}>{buildDate}</time>. {c.footer.monogramNote}
+	</p>
+	<p class="doc-footer__meta">
+		{c.footer.fontCreditsLabel}
+		{
+			c.footer.fontCredits.map((font, i) => (
+				<>
+					{i > 0 && ', '}
+					<a href={font.href}>{font.label}</a>
+				</>
+			))
+		}
+	</p>
+</footer>

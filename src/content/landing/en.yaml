@@ -1,0 +1,213 @@
+locale: en
+meta:
+  pageTitle: 'Mauricio Diaz · Product engineer'
+  jobTitle: Product engineer
+nav:
+  skipLabel: Skip to content
+  contactLabel: Contact
+  sections:
+    - href: '#servicios'
+      label: Services
+    - href: '#trabajo'
+      label: How I work
+    - href: '#stack'
+      label: Stack
+    - href: '#formacion'
+      label: Education
+    - href: '#confidencialidad'
+      label: Confidentiality
+    - href: '#bitacora'
+      label: Studio log
+    - href: '#preguntas'
+      label: FAQ
+    - href: '#datos'
+      label: Facts
+hero:
+  name: Mauricio Diaz
+  jobTitle: Product engineer
+  lead: >-
+    Mauricio Diaz offers custom software, consulting, and AI agent services for
+    clients in any country.
+  seeking: He is looking for projects and consulting work.
+  ctaLabel: Message on WhatsApp
+  phoneDisplay: '+504 3395-7261'
+  marginNote: PLACEHOLDER_BUILD
+services:
+  id: servicios
+  title: What Mauricio Diaz delivers
+  intro: >-
+    Three confirmed services, written as problem and outcome. Commissioned work is
+    not published because of confidentiality.
+  items:
+    - id: consultoria
+      title: Decide before building too much
+      problem: You need to choose which product is worth building.
+      outcome: >-
+        Mauricio Diaz, product engineer, offers consulting to clarify that decision
+        before development.
+    - id: medida
+      title: Software that does not exist yet
+      problem: The operation needs its own software.
+      outcome: >-
+        Mauricio Diaz designs and builds custom software: the mobile app with Flutter
+        and Dart, the web app with React and TypeScript, and data in PostgreSQL.
+    - id: agentes
+      title: Repetitive work with AI agents
+      problem: Part of the work is routine and should be supported with AI agents.
+      outcome: >-
+        Mauricio Diaz offers AI agent services within the engagement, with human
+        review.
+  marginNote: Provisional copy — Mau approval pending.
+howWork:
+  id: trabajo
+  title: How Mauricio Diaz works
+  paragraphs:
+    - >-
+      Mauricio Diaz designs and builds the product. When the engagement calls for
+      it, he integrates AI agent services into the software.
+    - >-
+      Mauricio Diaz is responsible for the outcome: there is no live feed, fake
+      console, or unconfirmed team roles.
+  marginNote: Review metaphor in the layout, not real telemetry.
+stack:
+  id: stack
+  title: Stack by delivery layer
+  intro: >-
+    Layers in delivery order. Only technologies confirmed by Mauricio Diaz.
+  layers:
+    - id: movil
+      label: Mobile
+      title: Flutter and Dart
+      body: Mauricio Diaz builds the mobile app with Flutter and Dart.
+    - id: web
+      label: Web
+      title: React and TypeScript
+      body: On the web, Mauricio Diaz has been working lately with React and the TypeScript ecosystem.
+    - id: datos
+      label: Data
+      title: PostgreSQL
+      body: System data lives in PostgreSQL.
+    - id: infra
+      label: Infrastructure
+      title: Docker
+      body: Mauricio Diaz uses Docker to run the system.
+  marginNote: No percentage bars or logo wall.
+education:
+  id: formacion
+  title: Mauricio Diaz education
+  body: >-
+    Mauricio Diaz completed a BTP in Computer Science and a one-year certificate from
+    a programming academy, with solid knowledge of backend, databases, and frontend.
+    School names are not published.
+  marginNote: Institutions not published — see docs/pendientes.md.
+confidentiality:
+  id: confidencialidad
+  title: Confidentiality
+  body: >-
+    There is no case studies section on this page. Mauricio Diaz commissioned work
+    lives in private repositories under confidentiality agreements. Clients,
+    testimonials, and metrics are not published.
+  marginNote: No public case studies because of NDA.
+bitacora:
+  id: bitacora
+  title: Studio log
+  intro: >-
+    Entries read in this build from public repositories at github.com/cotitohn.
+  notClientCases: They are not client case studies.
+  marginNote: PLACEHOLDER_BITACORA
+faq:
+  id: preguntas
+  title: Client questions
+  intro: Questions about Mauricio Diaz work. PLACEHOLDER_BUILD.
+  items:
+    - question: What does Mauricio Diaz do?
+      answer: >-
+        Mauricio Diaz is a product engineer and founder of CotitoHN Autonomous Digital
+        Studio. He offers consulting, custom software development, and AI agent
+        services.
+    - question: What tools does he build with?
+      answer: >-
+        On mobile he uses Flutter and Dart. On the web, React and the TypeScript
+        ecosystem. Data goes in PostgreSQL and infrastructure uses Docker.
+    - question: In which countries does Mauricio Diaz work?
+      answer: >-
+        Mauricio Diaz works with clients in any country, including English-speaking
+        countries and Europe. That is why this site is in Spanish and English.
+    - question: Where can past projects be seen?
+      answer: >-
+        They are not published. Work lives in private repositories under confidentiality
+        agreements. This page does not show case studies, clients, or metrics.
+    - question: How do you reach him and what is he looking for?
+      answer: >-
+        Contact is WhatsApp, +504 3395-7261. Mauricio Diaz is looking for projects and
+        consulting work. There is no other channel published on this site.
+    - question: What is Mauricio Diaz education?
+      answer: >-
+        A BTP in Computer Science and a one-year certificate from a programming academy.
+        He states solid knowledge of backend, databases, and frontend. School names are
+        not published here.
+  marginNote: Provisional FAQ — Mau approval pending.
+quickFacts:
+  id: datos
+  title: Quick facts
+  intro: Verified facts about Mauricio Diaz. PLACEHOLDER_BUILD.
+  rows:
+    - label: Name
+      value: Mauricio Diaz
+    - label: Role
+      value: Product engineer
+    - label: Studio
+      value: Founder of CotitoHN Autonomous Digital Studio
+    - label: Nationality
+      value: Honduras
+    - label: Education
+      value: BTP in Computer Science. One-year programming academy certificate.
+    - label: Knowledge
+      value: Solid backend, database, and frontend knowledge.
+    - label: Stack
+      value: Flutter, Dart, React, TypeScript, PostgreSQL, and Docker.
+    - label: Services
+      value: Consulting, custom software, and AI agent services.
+    - label: Market
+      value: Any country, including English-speaking countries and Europe.
+    - label: Looking for
+      value: Projects and consulting work.
+    - label: Contact
+      value: WhatsApp +504 3395-7261
+    - label: LinkedIn
+      value: 'https://www.linkedin.com/in/mauriciodiazhn/'
+      link: 'https://www.linkedin.com/in/mauriciodiazhn/'
+    - label: GitHub
+      value: 'https://github.com/cotitohn'
+      link: 'https://github.com/cotitohn'
+    - label: Studio portfolio
+      value: 'https://cotitohn.github.io/'
+      link: 'https://cotitohn.github.io/'
+  marginNote: Single source of truth in src/content/landing/.
+contact:
+  id: contacto
+  title: Contact
+  lead: The published channel is WhatsApp. There is no email or form on this page.
+  phoneDisplay: '+504 3395-7261'
+  ctaLabel: Message on WhatsApp
+  noEmailNote: No email is published.
+  noScheduleNote: No schedule is published.
+  messagePreviewLabel: Message that opens in WhatsApp
+  messagePreview: '«Hello Mauricio Diaz, I want to talk about a project or consulting.»'
+  marginNote: The only primary CTA on the page.
+footer:
+  studioLinkLabel: CotitoHN
+  updatedLabel: Updated on
+  monogramNote: The MD monogram is generated on each build. There is no portrait photo.
+  fontCreditsLabel: 'Fonts:'
+  fontCredits:
+    - label: Fraunces OFL
+      href: /mauricio-diaz-v2/fonts/licenses/Fraunces-OFL.txt
+    - label: Recursive OFL
+      href: /mauricio-diaz-v2/fonts/licenses/Recursive-OFL.txt
+    - label: Fragment Mono OFL
+      href: /mauricio-diaz-v2/fonts/licenses/FragmentMono-OFL.txt
+  revisionNote: >-
+    Version 2 under review. The current public page is
+    https://cotitohn.github.io/mauricio-diaz/
+  langLabel: Language

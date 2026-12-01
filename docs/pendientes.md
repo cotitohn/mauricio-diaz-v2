@@ -15,18 +15,21 @@ Leyenda de impacto:
 
 - **Estado:** bloquea copy (visto bueno final).
 - **Detalle:** En la v1 las redactó FACTORY; Mau aún no las confirmó. En v2 se parte solo de hechos de `docs/insumos.md`; no escribir marketing nuevo más agresivo sin draft explícito para aprobación.
+- **v2 / PR contenido:** Hero, «Qué resuelve» (tres servicios confirmados) y párrafos de «Cómo trabajo» viven en `src/content/landing/{es,en}.yaml`. Notas de margen indican redacción provisional.
 - **Acción:** Mau aprueba o corrige el draft cuando exista en un PR posterior.
 
 ### 2. Preguntas frecuentes
 
 - **Estado:** bloquea copy (visto bueno final).
 - **Detalle:** Se pueden reutilizar, adaptadas al diseño, las 6 de la v1 si solo restatan hechos confirmados. Siguen **provisionales** hasta OK de Mau.
+- **v2 / PR contenido:** Las 6 preguntas de la v1 están en `src/content/landing/es.yaml` y `en.yaml` (colección `landing`), adaptadas al layout «pase de revisión». Margen de sección marcado como provisional. JSON-LD `FAQPage` queda para el PR 5 (SEO/GEO).
 - **Acción:** Confirmar lista y redacción antes de tratar FAQ como definitiva en schema y `llms.txt`.
 
 ### 3. Revisor del texto en inglés
 
 - **Estado:** bloquea copy (inglés publicable como «final»).
 - **Detalle:** FACTORY entrega traducción fiel marcada como pendiente de revisor humano. No publicar un inglés «más vendedor» que el español.
+- **v2 / PR contenido:** Traducción en `src/content/landing/en.yaml` (espejo de `es.yaml`). Pendiente revisor humano antes de considerarla final.
 - **Acción:** Mau designa revisor o revisa él mismo.
 
 ### 4. Retrato profesional

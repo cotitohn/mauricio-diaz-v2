@@ -1,0 +1,216 @@
+locale: es
+meta:
+  pageTitle: 'Mauricio Diaz · Ingeniero de producto'
+  jobTitle: Ingeniero de producto
+nav:
+  skipLabel: Saltar al contenido
+  contactLabel: Contacto
+  sections:
+    - href: '#servicios'
+      label: Qué resuelve
+    - href: '#trabajo'
+      label: Cómo trabajo
+    - href: '#stack'
+      label: Stack
+    - href: '#formacion'
+      label: Formación
+    - href: '#confidencialidad'
+      label: Confidencialidad
+    - href: '#bitacora'
+      label: Bitácora
+    - href: '#preguntas'
+      label: Preguntas
+    - href: '#datos'
+      label: Datos
+hero:
+  name: Mauricio Diaz
+  jobTitle: Ingeniero de producto
+  lead: >-
+    Mauricio Diaz ofrece software a medida, consultoría y servicios con agentes
+    de IA para clientes de cualquier país.
+  seeking: Busca proyectos y consultoría.
+  ctaLabel: Escribir por WhatsApp
+  phoneDisplay: '+504 3395-7261'
+  marginNote: PLACEHOLDER_BUILD
+services:
+  id: servicios
+  title: Qué resuelve Mauricio Diaz
+  intro: >-
+    Tres servicios confirmados, escritos como problema y resultado. El trabajo de
+    encargo no se publica por confidencialidad.
+  items:
+    - id: consultoria
+      title: Decidir antes de construir de más
+      problem: Hay que elegir qué producto tiene sentido hacer.
+      outcome: >-
+        La consultoría de Mauricio Diaz, ingeniero de producto, ordena esa
+        decisión antes del desarrollo.
+    - id: medida
+      title: Un producto que todavía no existe
+      problem: La operación necesita un software propio.
+      outcome: >-
+        Mauricio Diaz diseña y construye software a medida: la app móvil con
+        Flutter y Dart, la web con React y TypeScript, y los datos en PostgreSQL.
+    - id: agentes
+      title: Trabajo repetido con agentes de IA
+      problem: Una parte del trabajo es rutinaria y conviene apoyarla con agentes de IA.
+      outcome: >-
+        Mauricio Diaz ofrece servicios con agentes de IA dentro del encargo, con
+        revisión humana.
+  marginNote: Redacción provisional — visto bueno de Mau pendiente.
+howWork:
+  id: trabajo
+  title: Cómo trabaja Mauricio Diaz
+  paragraphs:
+    - >-
+      Mauricio Diaz diseña y construye el producto. Cuando el encargo lo pide,
+      integra servicios con agentes de IA en el software.
+    - >-
+      La responsabilidad del resultado es de Mauricio Diaz: no hay feed en vivo,
+      ni consola falsa, ni roles de equipo no confirmados.
+  marginNote: Metáfora de revisión en el diseño, no telemetría real.
+stack:
+  id: stack
+  title: Stack por capa de entrega
+  intro: >-
+    Capas en el orden de una entrega. Solo tecnologías confirmadas por Mauricio
+    Diaz.
+  layers:
+    - id: movil
+      label: Móvil
+      title: Flutter y Dart
+      body: Mauricio Diaz construye la app móvil con Flutter y Dart.
+    - id: web
+      label: Web
+      title: React y TypeScript
+      body: >-
+        En web, Mauricio Diaz trabaja últimamente con React y el ecosistema
+        TypeScript.
+    - id: datos
+      label: Datos
+      title: PostgreSQL
+      body: Los datos del sistema van en PostgreSQL.
+    - id: infra
+      label: Infraestructura
+      title: Docker
+      body: Mauricio Diaz usa Docker para poner el sistema en marcha.
+  marginNote: Sin barras de porcentaje ni muro de logos.
+education:
+  id: formacion
+  title: Formación de Mauricio Diaz
+  body: >-
+    Mauricio Diaz cursó un BTP en Informática y un certificado de una academia de
+    programadores de un año, con conocimientos sólidos de backend, bases de
+    datos y frontend. Los nombres de las instituciones no están publicados.
+  marginNote: Instituciones sin publicar — ver docs/pendientes.md.
+confidentiality:
+  id: confidencialidad
+  title: Confidencialidad
+  body: >-
+    No hay sección de casos en esta página. El trabajo de encargo de Mauricio Diaz
+    vive en repositorios privados bajo acuerdos de confidencialidad. No se publican
+    clientes, testimonios ni métricas.
+  marginNote: Sin casos públicos por NDA.
+bitacora:
+  id: bitacora
+  title: Bitácora del estudio
+  intro: >-
+    Entradas leídas en este build desde repositorios públicos de github.com/cotitohn.
+  notClientCases: No son casos de clientes.
+  marginNote: PLACEHOLDER_BITACORA
+faq:
+  id: preguntas
+  title: Preguntas de clientes
+  intro: Preguntas sobre el trabajo de Mauricio Diaz. PLACEHOLDER_BUILD.
+  items:
+    - question: ¿A qué se dedica Mauricio Diaz?
+      answer: >-
+        Mauricio Diaz es ingeniero de producto y fundador de CotitoHN Autonomous
+        Digital Studio. Ofrece consultoría, desarrollo de software a medida y
+        servicios con agentes de IA.
+    - question: ¿Con qué herramientas construye?
+      answer: >-
+        En móvil usa Flutter y Dart. En web, React y el ecosistema TypeScript. Los
+        datos van en PostgreSQL y la infraestructura usa Docker.
+    - question: ¿En qué países trabaja Mauricio Diaz?
+      answer: >-
+        Mauricio Diaz trabaja para clientes de cualquier país, incluidos los de habla
+        inglesa y Europa. Por eso esta web está en español y en inglés.
+    - question: ¿Dónde se ven los proyectos anteriores?
+      answer: >-
+        No se publican. El trabajo está en repositorios privados bajo acuerdos de
+        confidencialidad. Esta página no muestra casos, clientes ni cifras.
+    - question: ¿Cómo se le escribe y qué está buscando?
+      answer: >-
+        El contacto es WhatsApp, +504 3395-7261. Mauricio Diaz busca proyectos y
+        consultoría. No hay otro canal publicado en esta web.
+    - question: ¿Qué formación tiene Mauricio Diaz?
+      answer: >-
+        BTP en Informática y un certificado de una academia de programadores de un
+        año. Declara conocimientos sólidos de backend, bases de datos y frontend. Los
+        nombres de las instituciones no están publicados aquí.
+  marginNote: FAQ provisionales — visto bueno de Mau pendiente.
+quickFacts:
+  id: datos
+  title: Datos rápidos
+  intro: Datos rápidos sobre Mauricio Diaz. PLACEHOLDER_BUILD.
+  rows:
+    - label: Nombre
+      value: Mauricio Diaz
+    - label: Oficio
+      value: Ingeniero de producto
+    - label: Estudio
+      value: Fundador de CotitoHN Autonomous Digital Studio
+    - label: Nacionalidad
+      value: Honduras
+    - label: Formación
+      value: BTP en Informática. Certificado de una academia de programadores de un año.
+    - label: Conocimiento
+      value: Conocimientos sólidos de backend, bases de datos y frontend.
+    - label: Stack
+      value: Flutter, Dart, React, TypeScript, PostgreSQL y Docker.
+    - label: Servicios
+      value: Consultoría, software a medida y servicios con agentes de IA.
+    - label: Mercado
+      value: Cualquier país, incluidos los de habla inglesa y Europa.
+    - label: Busca
+      value: Proyectos y consultoría.
+    - label: Contacto
+      value: WhatsApp +504 3395-7261
+    - label: LinkedIn
+      value: 'https://www.linkedin.com/in/mauriciodiazhn/'
+      link: 'https://www.linkedin.com/in/mauriciodiazhn/'
+    - label: GitHub
+      value: 'https://github.com/cotitohn'
+      link: 'https://github.com/cotitohn'
+    - label: Portafolio del estudio
+      value: 'https://cotitohn.github.io/'
+      link: 'https://cotitohn.github.io/'
+  marginNote: Una fuente de verdad en src/content/landing/.
+contact:
+  id: contacto
+  title: Contacto
+  lead: El canal publicado es WhatsApp. No hay correo ni formulario en esta página.
+  phoneDisplay: '+504 3395-7261'
+  ctaLabel: Escribir por WhatsApp
+  noEmailNote: No hay correo publicado.
+  noScheduleNote: No hay un horario publicado.
+  messagePreviewLabel: Mensaje que se abre en WhatsApp
+  messagePreview: '«Hola Mauricio Diaz, quiero hablar de un proyecto o de consultoría.»'
+  marginNote: CTA principal único de la página.
+footer:
+  studioLinkLabel: CotitoHN
+  updatedLabel: Actualizado el
+  monogramNote: El monograma MD se genera en cada build. No hay retrato.
+  fontCreditsLabel: 'Fuentes:'
+  fontCredits:
+    - label: Fraunces OFL
+      href: /mauricio-diaz-v2/fonts/licenses/Fraunces-OFL.txt
+    - label: Recursive OFL
+      href: /mauricio-diaz-v2/fonts/licenses/Recursive-OFL.txt
+    - label: Fragment Mono OFL
+      href: /mauricio-diaz-v2/fonts/licenses/FragmentMono-OFL.txt
+  revisionNote: >-
+    Versión 2 en revisión. La página pública vigente es
+    https://cotitohn.github.io/mauricio-diaz/
+  langLabel: Idioma

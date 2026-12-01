@@ -1,10 +1,37 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LandingPage from '../../components/LandingPage.astro';
+import { fetchBitacoraEntries, resolveBuildGithubMeta } from '../../lib/github';
+import { buildDate } from '../../lib/site';
+
+const entry = await getEntry('landing', 'en');
+if (!entry) {
+	throw new Error('Missing landing content: en');
+}
+
+const githubMeta = await resolveBuildGithubMeta();
+const bitacora = await fetchBitacoraEntries();
+const built = buildDate();
+const monogramSrc = `${import.meta.env.BASE_URL}monogram.svg`;
 ---
 
-<BaseLayout lang="en" title="Mauricio Diaz · Product engineer" preloadDisplayFont>
-	<div class="home-hero">
-		<h1 class="home-hero__title">Mauricio Diaz</h1>
-		<p class="home-hero__tagline">Product engineer</p>
-	</div>
+<BaseLayout
+	lang="en"
+	title={entry.data.meta.pageTitle}
+	preloadDisplayFont
+	skipLabel={entry.data.nav.skipLabel}
+	contactHref="#contacto"
+	contactLabel={entry.data.nav.contactLabel}
+	navSections={entry.data.nav.sections.filter((section) =>
+		section.href !== '#bitacora' || bitacora.length > 0,
+	)}
+>
+	<LandingPage
+		entry={entry}
+		monogramSrc={monogramSrc}
+		githubMeta={githubMeta}
+		bitacora={bitacora}
+		buildDate={built}
+	/>
 </BaseLayout>

@@ -1,0 +1,18 @@
+---
+interface Props {
+	id?: string;
+	margin: string;
+	ariaLabel: string;
+}
+
+const { id, margin, ariaLabel } = Astro.props;
+---
+
+<section class="review-block" {...id ? { id } : {}}>
+	<div class="review-block__main">
+		<slot />
+	</div>
+	<aside class="review-block__aside" aria-label={ariaLabel}>
+		<p class="review-block__note">{margin}</p>
+	</aside>
+</section>
