@@ -1,5 +1,17 @@
 /** Monograma MD v2: trazo ámbar sobre fondo oscuro, semilla determinista (no copia la v1). */
 
+export type MonogramPalette = {
+	fill: string;
+	stroke: string;
+	strokeMuted: string;
+};
+
+const SVG_PALETTE: MonogramPalette = {
+	fill: 'oklch(0.17 0.012 55)',
+	stroke: 'oklch(0.78 0.14 75)',
+	strokeMuted: 'oklch(0.45 0.08 70)',
+};
+
 function mulberry32(seed: number): () => number {
 	let t = seed >>> 0;
 	return () => {
@@ -10,13 +22,11 @@ function mulberry32(seed: number): () => number {
 	};
 }
 
-export function buildMonogramSvg(seed: number): string {
+export function buildMonogramSvg(seed: number, palette: MonogramPalette = SVG_PALETTE): string {
 	const rand = mulberry32(seed);
 	const jitter = (base: number, spread: number) => base + (rand() - 0.5) * spread;
 
-	const stroke = 'oklch(0.78 0.14 75)';
-	const strokeMuted = 'oklch(0.45 0.08 70)';
-	const fill = 'oklch(0.17 0.012 55)';
+	const { stroke, strokeMuted, fill } = palette;
 
 	const mLeft = jitter(22, 2.5);
 	const mRight = jitter(48, 2.5);

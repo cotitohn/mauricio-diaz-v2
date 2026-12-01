@@ -293,14 +293,20 @@ a:hover {
 		.review-pass__trail {
 			transform: scaleY(0);
 			opacity: 0.5;
-			animation: review-trail-grow linear both;
-			animation-timeline: scroll(root block);
+			animation-name: review-trail-grow;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-duration: auto;
+			animation-timeline: scroll(root);
 		}
 
 		.review-pass__beam {
 			opacity: 0.85;
-			animation: review-beam-travel linear both;
-			animation-timeline: scroll(root block);
+			animation-name: review-beam-travel;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-duration: auto;
+			animation-timeline: scroll(root);
 		}
 	}
 }
@@ -330,10 +336,10 @@ a:hover {
 
 @keyframes review-beam-travel {
 	from {
-		transform: translate3d(0, 0, 0);
+		top: 0;
 	}
 	to {
-		transform: translate3d(0, calc(100% - 2.75rem), 0);
+		top: calc(100% - 2.75rem);
 	}
 }
 
