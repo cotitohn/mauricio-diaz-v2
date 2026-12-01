@@ -6,53 +6,45 @@ type LandingEntry = CollectionEntry<'landing'>;
 
 export function resolveLandingCopy(
 	entry: LandingEntry,
-	meta: BuildGithubMeta,
+	_meta: BuildGithubMeta,
 	bitacoraCount: number,
 ): LandingEntry['data'] {
-	const built = buildDate();
-	const buildLine =
-		entry.data.locale === 'es'
-			? `Build ${built}. Fecha de actualización visible en datos rápidos y FAQ.`
-			: `Build ${built}. Update date shown in quick facts and FAQ.`;
-
-	const seedLine =
-		meta.userId !== null
-			? entry.data.locale === 'es'
-				? `Semilla del monograma: id público ${meta.userId} de github.com/cotitohn.`
-				: `Monogram seed: public id ${meta.userId} from github.com/cotitohn.`
-			: entry.data.locale === 'es'
-				? `Semilla del monograma: valor fijo de reserva (${meta.seed}).`
-				: `Monogram seed: fixed fallback (${meta.seed}).`;
-
 	const bitacoraLine =
 		entry.data.locale === 'es'
 			? `${bitacoraCount} entradas leídas en este build.`
 			: `${bitacoraCount} entries read in this build.`;
 
+	const built = buildDate();
 	const buildTag =
 		entry.data.locale === 'es' ? `Fecha de build: ${built}` : `Build date: ${built}`;
 
 	const replace = (text: string) =>
 		text.replaceAll('PLACEHOLDER_BUILD', buildTag).replaceAll('PLACEHOLDER_BITACORA', bitacoraLine);
 
+	const m = (text: string) => replace(text);
+
 	return {
 		...entry.data,
-		hero: {
-			...entry.data.hero,
-			marginNote: `${buildLine} ${seedLine}`,
+		hero: { ...entry.data.hero, marginNote: m(entry.data.hero.marginNote) },
+		services: { ...entry.data.services, marginNote: m(entry.data.services.marginNote) },
+		howWork: { ...entry.data.howWork, marginNote: m(entry.data.howWork.marginNote) },
+		stack: { ...entry.data.stack, marginNote: m(entry.data.stack.marginNote) },
+		education: { ...entry.data.education, marginNote: m(entry.data.education.marginNote) },
+		confidentiality: {
+			...entry.data.confidentiality,
+			marginNote: m(entry.data.confidentiality.marginNote),
 		},
+		bitacora: { ...entry.data.bitacora, marginNote: m(entry.data.bitacora.marginNote) },
 		faq: {
 			...entry.data.faq,
-			intro: replace(entry.data.faq.intro),
-			marginNote: entry.data.faq.marginNote,
+			intro: m(entry.data.faq.intro),
+			marginNote: m(entry.data.faq.marginNote),
 		},
 		quickFacts: {
 			...entry.data.quickFacts,
-			intro: replace(entry.data.quickFacts.intro),
+			intro: m(entry.data.quickFacts.intro),
+			marginNote: m(entry.data.quickFacts.marginNote),
 		},
-		bitacora: {
-			...entry.data.bitacora,
-			marginNote: bitacoraLine,
-		},
+		contact: { ...entry.data.contact, marginNote: m(entry.data.contact.marginNote) },
 	};
 }
