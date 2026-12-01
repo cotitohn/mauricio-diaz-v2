@@ -1,6 +1,12 @@
 # build output
 dist/
 public/monogram.svg
+public/favicon.svg
+public/favicon.ico
+public/monogram.png
+public/apple-touch-icon.png
+public/og-*.png
+src/generated/
 # generated types
 .astro/
 

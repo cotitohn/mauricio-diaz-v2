@@ -2,6 +2,11 @@ locale: en
 meta:
   pageTitle: 'Mauricio Diaz · Product engineer'
   jobTitle: Product engineer
+  description: >-
+    Mauricio Diaz is a product engineer based in Honduras. He offers consulting,
+    custom software, and AI agent services using Flutter, Dart, React, TypeScript,
+    PostgreSQL, and Docker. He works with clients in any country.
+  ogAlt: MD monogram and Mauricio Diaz name on the v2 dark review surface.
 nav:
   skipLabel: Skip to content
   contactLabel: Contact

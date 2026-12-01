@@ -7,11 +7,17 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && tsx scripts/postbuild.ts",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "@astrojs/sitemap": "^3.7.1",
+    "astro": "^7.4.14",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "tsx": "^4.20.6"
   }
 }

@@ -1,21 +1,40 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { canonicalFor, ogImageFor } from '../lib/seo';
+import facts from '../generated/facts.json';
 
 const base = import.meta.env.BASE_URL;
+const gate = await getEntry('gate', 'root');
+if (!gate) throw new Error('Missing gate content');
 ---
 
-<BaseLayout lang="x" title="Mauricio Diaz · Idioma">
+<BaseLayout
+	lang="x"
+	title={gate.data.title}
+	description={gate.data.description}
+	canonical={canonicalFor('root')}
+	ogLocale="es_HN"
+	ogImage={ogImageFor('root')}
+	ogAlt={gate.data.ogAlt}
+	jsonLdKind="root"
+	buildDate={facts.generatedAt}
+>
 	<div class="lang-picker">
-		<h1 class="lang-picker__title">Mauricio Diaz</h1>
+		<h1 class="lang-picker__title">{gate.data.heading}</h1>
 		<p style="margin: 0; color: var(--muted); font-size: var(--text-base);">
-			Elige idioma / Choose language
+			{gate.data.choose}
 		</p>
 		<ul class="lang-picker__list">
 			<li>
-				<a class="lang-picker__link" href={`${base}es/`} hreflang="es" lang="es">Español</a>
+				<a class="lang-picker__link" href={`${base}es/`} hreflang="es" lang="es">
+					{gate.data.esLabel}
+				</a>
 			</li>
 			<li>
-				<a class="lang-picker__link" href={`${base}en/`} hreflang="en" lang="en">English</a>
+				<a class="lang-picker__link" href={`${base}en/`} hreflang="en" lang="en">
+					{gate.data.enLabel}
+				</a>
 			</li>
 		</ul>
 	</div>

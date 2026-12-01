@@ -22,7 +22,8 @@ Leyenda de impacto:
 
 - **Estado:** bloquea copy (visto bueno final).
 - **Detalle:** Se pueden reutilizar, adaptadas al diseño, las 6 de la v1 si solo restatan hechos confirmados. Siguen **provisionales** hasta OK de Mau.
-- **v2 / PR contenido:** Las 6 preguntas de la v1 están en `src/content/landing/es.yaml` y `en.yaml` (colección `landing`), adaptadas al layout «pase de revisión». Margen de sección marcado como provisional. JSON-LD `FAQPage` queda para el PR 5 (SEO/GEO).
+- **v2 / PR contenido:** Las 6 preguntas de la v1 están en `src/content/landing/es.yaml` y `en.yaml` (colección `landing`), adaptadas al layout «pase de revisión». Margen de sección marcado como provisional.
+- **v2 / PR SEO-GEO:** JSON-LD `FAQPage` en `src/components/JsonLd.astro` con las 6 preguntas visibles; marcado como provisional hasta OK de Mau.
 - **Acción:** Confirmar lista y redacción antes de tratar FAQ como definitiva en schema y `llms.txt`.
 
 ### 3. Revisor del texto en inglés

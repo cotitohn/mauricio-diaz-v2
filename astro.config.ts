@@ -1,31 +1,38 @@
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { buildMonogramSvg } from './src/lib/monogram';
-import { fetchGithubUserId } from './src/lib/github';
-import { SITE } from './src/lib/site';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
-
-async function writeMonogramFile() {
-	const userId = await fetchGithubUserId();
-	const seed = userId ?? SITE.githubSeedFallback;
-	const svg = buildMonogramSvg(seed);
-	const outDir = path.join(root, 'public');
-	await fs.mkdir(outDir, { recursive: true });
-	await fs.writeFile(path.join(outDir, 'monogram.svg'), svg, 'utf8');
+function runSeoPrebuild() {
+	const result = spawnSync('npx', ['tsx', 'scripts/seo-prebuild.ts'], {
+		stdio: 'inherit',
+		shell: true,
+	});
+	if (result.status !== 0) {
+		throw new Error('seo-prebuild failed');
+	}
 }
 
-function monogramIntegration() {
+runSeoPrebuild();
+
+const facts = JSON.parse(
+	readFileSync(new URL('./src/generated/facts.json', import.meta.url), 'utf8'),
+) as { generatedAt: string };
+
+const ORIGIN = 'https://cotitohn.github.io/mauricio-diaz-v2';
+const PAGES = [`${ORIGIN}/`, `${ORIGIN}/es/`, `${ORIGIN}/en/`];
+const ALTERNATES = [
+	{ lang: 'es', url: `${ORIGIN}/es/` },
+	{ lang: 'en', url: `${ORIGIN}/en/` },
+	{ lang: 'x-default', url: `${ORIGIN}/` },
+];
+
+function seoRefreshIntegration() {
 	return {
-		name: 'monogram-build',
+		name: 'seo-refresh-dev',
 		hooks: {
-			'astro:build:start': async () => {
-				await writeMonogramFile();
-			},
 			'astro:server:start': async () => {
-				await writeMonogramFile();
+				runSeoPrebuild();
 			},
 		},
 	};
@@ -36,7 +43,23 @@ export default defineConfig({
 	base: '/mauricio-diaz-v2/',
 	trailingSlash: 'always',
 	output: 'static',
-	integrations: [monogramIntegration()],
+	integrations: [
+		seoRefreshIntegration(),
+		sitemap({
+			lastmod: new Date(`${facts.generatedAt}T00:00:00Z`),
+			filter(page) {
+				return PAGES.includes(page);
+			},
+			serialize(item) {
+				const url = item.url.endsWith('/') ? item.url : `${item.url}/`;
+				if (PAGES.includes(url)) {
+					item.url = url;
+					item.links = ALTERNATES;
+				}
+				return item;
+			},
+		}),
+	],
 	i18n: {
 		defaultLocale: 'es',
 		locales: ['es', 'en'],

@@ -35,6 +35,8 @@ const landing = defineCollection({
 		meta: z.object({
 			pageTitle: z.string(),
 			jobTitle: z.string(),
+			description: z.string(),
+			ogAlt: z.string(),
 		}),
 		nav: z.object({
 			skipLabel: z.string(),
@@ -137,4 +139,19 @@ const landing = defineCollection({
 	}),
 });
 
-export const collections = { landing };
+const gate = defineCollection({
+	loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/gate' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		ogAlt: z.string(),
+		titleEn: z.string(),
+		descriptionEn: z.string(),
+		heading: z.string(),
+		choose: z.string(),
+		esLabel: z.string(),
+		enLabel: z.string(),
+	}),
+});
+
+export const collections = { landing, gate };

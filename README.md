@@ -39,6 +39,16 @@ npm run dev    # http://localhost:4321/mauricio-diaz-v2/
 npm run build  # salida en dist/
 ```
 
+`npm run build` ejecuta `scripts/seo-prebuild.ts` (monograma, OG 1200×630, favicon), Astro (HTML, sitemap, `llms.txt`) y `scripts/postbuild.ts` (gemelos `index.md`). Los artefactos generados en `public/` y `src/generated/` no se versionan.
+
+### SEO, GEO y fase `noindex`
+
+- Cada HTML lleva `noindex, follow` hasta que Mau elija canónica (brief §11).
+- `robots.txt` del proyecto documenta la limitación de GitHub Pages (el host usa el robots de la raíz).
+- El sitemap se genera con `@astrojs/sitemap` e i18n, pero **no se envía** a Google/Bing en fase 1.
+- **IndexNow:** workflow `.github/workflows/indexnow.yml` con `if: false` (en seco). Activar solo tras quitar `noindex` y con OK de Mau.
+- Slots vacíos en `BaseLayout.astro` para códigos de Search Console y Bing.
+
 Licencias de fuentes OFL en `public/fonts/licenses/`. Tipografías en `src/assets/fonts/` (ver `docs/diseno.md`).
 
 ## Plan de trabajo: 6 pull requests

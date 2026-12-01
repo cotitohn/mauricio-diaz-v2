@@ -1,0 +1,24 @@
+# IndexNow para la v2 — EN SECO (fase 1, brief §11).
+#
+# Mientras cada HTML lleve noindex,follow no se envían URLs a Bing/IndexNow.
+# Para activar (solo con OK explícito de Mau y tras quitar noindex):
+#   1. Cambiar `if: false` por un ref/disparador manual o push a main.
+#   2. Definir el secret INDEXNOW_KEY en el repositorio.
+#   3. Documentar en README que el sitemap ya se envía a buscadores.
+#
+# No tocar cotitohn.github.io ni el robots.txt del portafolio.
+
+name: IndexNow (dry run)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder — desactivado
+        run: |
+          echo "IndexNow desactivado: la v2 está en noindex."
+          echo "Ver README y brief §11 antes de activar."
