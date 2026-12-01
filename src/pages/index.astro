@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout lang="x" title="Mauricio Diaz · Idioma">
+	<div class="lang-picker">
+		<h1 class="lang-picker__title">Mauricio Diaz</h1>
+		<p style="margin: 0; color: var(--muted); font-size: var(--text-base);">
+			Elige idioma / Choose language
+		</p>
+		<ul class="lang-picker__list">
+			<li>
+				<a class="lang-picker__link" href={`${base}es/`} hreflang="es" lang="es">Español</a>
+			</li>
+			<li>
+				<a class="lang-picker__link" href={`${base}en/`} hreflang="en" lang="en">English</a>
+			</li>
+		</ul>
+	</div>
+</BaseLayout>

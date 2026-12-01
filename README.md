@@ -31,17 +31,27 @@ No se hacen commits, PRs ni cambios en el repositorio `cotitohn/mauricio-diaz`, 
 
 No inventar datos en código ni copy; lo no confirmado va en `docs/pendientes.md`.
 
+## Desarrollo local
+
+```sh
+npm ci
+npm run dev    # http://localhost:4321/mauricio-diaz-v2/
+npm run build  # salida en dist/
+```
+
+Licencias de fuentes OFL en `public/fonts/licenses/`. Tipografías en `src/assets/fonts/` (ver `docs/diseno.md`).
+
 ## Plan de trabajo: 6 pull requests
 
 Encargo en PRs pequeños, uno por cambio (brief 2026-12-01):
 
-1. **Solo documentación** (esta rama `v2/docs`): `docs/*.md` y este README.
-2. Andamiaje Astro: `base`, i18n, tokens, layout vacío, deploy a GitHub Pages, home mínima con `noindex`.
+1. **Solo documentación** (`v2/docs`): `docs/*.md` y este README.
+2. **Andamiaje Astro** (`v2/andamiaje`): `base`, i18n, tokens, layout vacío, deploy a GitHub Pages, home mínima con `noindex`.
 3. Contenido factual de secciones, monograma de build, CTA WhatsApp, pie con nota de revisión.
 4. Interacción firma en CSS (y respaldo sin movimiento).
 5. SEO y GEO: metas, hreflang, JSON-LD, OG, `llms.txt`, gemelos `.md`, 404, favicon; IndexNow en seco.
 6. QA: Playwright, Lighthouse, `curl` con UA de rastreadores, validadores, checklist anti-slop y prueba de intercambio en `docs/diseno.md`.
 
-## Repo y stack (próximos PRs)
+## Repo y stack
 
-Astro, salida estática, TypeScript, cero JS por defecto. Contenido alineado con `docs/insumos.md`. CTA principal único: WhatsApp +504 3395-7261 (`https://wa.me/50433957261`).
+Astro 7, salida estática, TypeScript, cero JS por defecto. Contenido alineado con `docs/insumos.md`. CTA principal único (PR 3): WhatsApp +504 3395-7261 (`https://wa.me/50433957261`).

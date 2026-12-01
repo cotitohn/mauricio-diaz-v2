@@ -1,0 +1,53 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import frauncesLatinExt from '../assets/fonts/fraunces-latin-ext.woff2';
+
+interface Props {
+	lang: 'es' | 'en' | 'x';
+	title: string;
+	preloadDisplayFont?: boolean;
+}
+
+const { lang, title, preloadDisplayFont = false } = Astro.props;
+const htmlLang = lang === 'x' ? 'es' : lang;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, follow" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		{preloadDisplayFont && (
+			<link rel="preload" href={frauncesLatinExt} as="font" type="font/woff2" crossorigin />
+		)}
+	</head>
+	<body>
+		<div class="page-shell">
+			<a class="skip-link" href="#contenido">
+				{lang === 'en' ? 'Skip to content' : 'Saltar al contenido'}
+			</a>
+			<header class="site-header">
+				<div class="site-header__inner">
+					<span class="site-header__label" style="font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted);">
+						Mauricio Diaz
+					</span>
+				</div>
+			</header>
+			<main class="site-main" id="contenido">
+				<div class="site-main__inner">
+					<slot />
+				</div>
+			</main>
+			<footer class="site-footer">
+				<div class="site-footer__inner">
+					<small>v2 · revisión</small>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>
