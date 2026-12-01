@@ -3,7 +3,9 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LandingPage from '../../components/LandingPage.astro';
 import { fetchBitacoraEntries, resolveBuildGithubMeta } from '../../lib/github';
+import { canonicalFor, ogImageFor, ogLocale } from '../../lib/seo';
 import { buildDate } from '../../lib/site';
+import facts from '../../generated/facts.json';
 
 const entry = await getEntry('landing', 'es');
 if (!entry) {
@@ -19,6 +21,15 @@ const monogramSrc = `${import.meta.env.BASE_URL}monogram.svg`;
 <BaseLayout
 	lang="es"
 	title={entry.data.meta.pageTitle}
+	description={entry.data.meta.description}
+	canonical={canonicalFor('es')}
+	ogLocale={ogLocale('es')}
+	ogImage={ogImageFor('es')}
+	ogAlt={entry.data.meta.ogAlt}
+	jsonLdKind="profile"
+	jobTitle={entry.data.meta.jobTitle}
+	buildDate={facts.generatedAt}
+	faq={entry.data.faq.items}
 	preloadDisplayFont
 	skipLabel={entry.data.nav.skipLabel}
 	contactHref="#contacto"

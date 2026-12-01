@@ -1,0 +1,72 @@
+# robots.txt de https://cotitohn.github.io/mauricio-diaz-v2/
+# En un sitio de proyecto, Google lee el robots.txt de la raíz del host
+# (https://cotitohn.github.io/robots.txt), no este archivo.
+# El control real de indexación de la v2, en fase de revisión, es la meta
+# robots noindex,follow de cada HTML (brief §11).
+#
+# Búsqueda y asistentes que citan: permitidos.
+# Entrenamiento: bloqueado (alineado con la v1 hasta decisión de Mau).
+# Google-Extended no afecta Search ni AI Overviews.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+# Generado en el build; no enviar a buscadores mientras haya noindex (fase 1).
+Sitemap: https://cotitohn.github.io/mauricio-diaz-v2/sitemap-index.xml

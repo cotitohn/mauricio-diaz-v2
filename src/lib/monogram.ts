@@ -38,6 +38,5 @@ export function buildMonogramSvg(seed: number): string {
   <path fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"
     d="M ${dLeft} ${dTop} C ${jitter(62, 3)} ${dTop}, ${dRight} ${jitter(38, 3)}, ${dRight} ${jitter(50, 4)} C ${dRight} ${jitter(64, 3)}, ${jitter(60, 3)} ${dBottom}, ${dLeft} ${dBottom} C ${jitter(30, 3)} ${dBottom}, ${dLeft - 2} ${jitter(64, 3)}, ${dLeft} ${jitter(50, 4)} C ${dLeft} ${jitter(36, 3)}, ${jitter(32, 3)} ${dTop}, ${dLeft} ${dTop} Z"/>
   <line x1="8" y1="92" x2="28" y2="92" stroke="${strokeMuted}" stroke-width="0.5"/>
-  <text x="30" y="93.5" fill="${strokeMuted}" font-family="ui-monospace, monospace" font-size="4.5">v2 · semilla ${seed}</text>
 </svg>`;
 }

@@ -2,6 +2,11 @@ locale: es
 meta:
   pageTitle: 'Mauricio Diaz · Ingeniero de producto'
   jobTitle: Ingeniero de producto
+  description: >-
+    Mauricio Diaz, ingeniero de producto en Honduras, ofrece consultoría, software
+    a medida y servicios con agentes de IA. Stack publicado: Flutter, Dart, React,
+    TypeScript, PostgreSQL y Docker. Atiende clientes en cualquier país.
+  ogAlt: Monograma MD y el nombre Mauricio Diaz sobre la superficie oscura de revisión.
 nav:
   skipLabel: Saltar al contenido
   contactLabel: Contacto

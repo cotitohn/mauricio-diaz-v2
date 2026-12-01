@@ -1,0 +1,106 @@
+---
+import { KNOWS_ABOUT, PERSON_NAME, STUDIO_NAME, abs } from '../lib/seo';
+import { SITE } from '../lib/site';
+
+interface FaqItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	kind: 'profile' | 'root';
+	locale?: 'es' | 'en';
+	description: string;
+	jobTitle: string;
+	buildDate: string;
+	faq?: FaqItem[];
+}
+
+const { kind, locale = 'es', description, jobTitle, buildDate, faq = [] } = Astro.props;
+
+const personId = abs('#person');
+const orgId = abs('#cotitohn');
+const websiteId = abs('#website');
+const pageUrl = kind === 'root' ? abs('') : abs(`${locale}/`);
+const image = abs('monogram.png');
+
+const person = {
+	'@type': 'Person',
+	'@id': personId,
+	name: PERSON_NAME,
+	jobTitle,
+	description,
+	image,
+	url: abs(''),
+	nationality: { '@type': 'Country', name: 'Honduras' },
+	knowsAbout: [...KNOWS_ABOUT],
+	sameAs: [SITE.linkedIn, SITE.github],
+	worksFor: { '@id': orgId },
+};
+
+const organization = {
+	'@type': 'Organization',
+	'@id': orgId,
+	name: STUDIO_NAME,
+	url: SITE.studio,
+	founder: { '@id': personId },
+	sameAs: [SITE.github],
+};
+
+const website = {
+	'@type': 'WebSite',
+	'@id': websiteId,
+	url: abs(''),
+	name: PERSON_NAME,
+	inLanguage: ['es', 'en'],
+};
+
+const graph: Record<string, unknown>[] = [website, person, organization];
+
+if (kind === 'profile') {
+	graph.push({
+		'@type': 'ProfilePage',
+		'@id': `${pageUrl}#profilepage`,
+		url: pageUrl,
+		inLanguage: locale,
+		dateModified: buildDate,
+		isPartOf: { '@id': websiteId },
+		mainEntity: { '@id': personId },
+		primaryImageOfPage: image,
+	});
+	if (faq.length) {
+		graph.push({
+			'@type': 'FAQPage',
+			'@id': `${pageUrl}#faq`,
+			url: pageUrl,
+			inLanguage: locale,
+			isPartOf: { '@id': websiteId },
+			mainEntity: faq.map((item) => ({
+				'@type': 'Question',
+				name: item.question,
+				acceptedAnswer: { '@type': 'Answer', text: item.answer },
+			})),
+		});
+	}
+} else {
+	graph.push({
+		'@type': 'WebPage',
+		'@id': `${pageUrl}#webpage`,
+		url: pageUrl,
+		name: PERSON_NAME,
+		description,
+		inLanguage: ['es', 'en'],
+		dateModified: buildDate,
+		isPartOf: { '@id': websiteId },
+		about: { '@id': personId },
+		primaryImageOfPage: image,
+	});
+}
+
+const payload = {
+	'@context': 'https://schema.org',
+	'@graph': graph,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(payload)} />

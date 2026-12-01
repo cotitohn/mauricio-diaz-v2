@@ -1,10 +1,25 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { canonicalFor, ogImageFor } from '../lib/seo';
+import facts from '../generated/facts.json';
 
 const base = import.meta.env.BASE_URL;
+const gate = await getEntry('gate', 'root');
+if (!gate) throw new Error('Missing gate content');
 ---
 
-<BaseLayout lang="x" title="404 · Mauricio Diaz">
+<BaseLayout
+	lang="x"
+	title="404 · Mauricio Diaz"
+	description={gate.data.description}
+	canonical={canonicalFor('root')}
+	ogLocale="es_HN"
+	ogImage={ogImageFor('root')}
+	ogAlt={gate.data.ogAlt}
+	jsonLdKind="none"
+	buildDate={facts.generatedAt}
+>
 	<div class="lang-picker">
 		<h1 class="lang-picker__title">404</h1>
 		<p style="margin: 0; color: var(--muted);">No se encontró esta página / Page not found.</p>
