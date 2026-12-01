@@ -30,6 +30,11 @@ Cada dato publicable debe coincidir con esta tabla. **No ampliar** ni «corregir
 | Fase SEO actual de v2 | `noindex, follow` en HTML hasta que Mau elija canónica | Brief §11 |
 | Canónica pública hoy (mientras revisión) | v1: `https://cotitohn.github.io/mauricio-diaz/` | Brief §11 |
 
+## Fuente de verdad del copy (v2)
+
+- Colección Astro `landing`: `src/content/landing/es.yaml` y `src/content/landing/en.yaml` (esquema en `src/content.config.ts`).
+- El HTML de `/es/` y `/en/` se genera desde esos archivos. PR 5 derivará gemelos `.md`, `llms.txt` y JSON-LD del mismo origen.
+
 ## Uso en producción
 
 - HTML, JSON-LD, Open Graph, `llms.txt`, FAQ y datos rápidos: solo filas de esta tabla.
