@@ -91,7 +91,15 @@ Honestidad sobre NDA; un solo CTA a WhatsApp; i18n `/es/` y `/en/` sin truco; da
 | Texto | Recursive (OFL, variable sans) | Sobria, legible en párrafos largos |
 | Mono (solo anotaciones) | Fragment Mono (OFL), JetBrains Mono (OFL) | Fechas de build, etiquetas de margen |
 
-**Propuesta provisional para el andamiaje (sujeta a prueba de peso y glifos es-MX):** display Fraunces o Anybody; texto Recursive; mono Fragment Mono solo en anotaciones y metadatos de revisión. La elección final y muestras se confirman en el PR 2 (Astro + tokens).
+**Elección confirmada en PR 2 (andamiaje):**
+
+| Rol | Familia | Licencia | Archivo en repo |
+| --- | --- | --- | --- |
+| Display / hero | **Fraunces** (variable) | SIL Open Font License 1.1 | `src/assets/fonts/fraunces-latin-ext.woff2` · `public/fonts/licenses/Fraunces-OFL.txt` |
+| Texto | **Recursive** (variable sans) | SIL Open Font License 1.1 | `src/assets/fonts/recursive-latin-ext.woff2` · `public/fonts/licenses/Recursive-OFL.txt` |
+| Mono (anotaciones, pie) | **Fragment Mono** | SIL Open Font License 1.1 | `src/assets/fonts/fragment-mono-latin-ext.woff2` · `public/fonts/licenses/FragmentMono-OFL.txt` |
+
+Subconjunto **latin-ext** (ñ, vocales con tilde, ¿, ¡). Autohospedadas en woff2; sin CDN. Precarga solo Fraunces en las homes `/es/` y `/en/`.
 
 ## Paleta (OKLCH)
 
