@@ -11,6 +11,8 @@ export const SITE = {
 	github: 'https://github.com/cotitohn',
 	studio: 'https://cotitohn.github.io/',
 	v1Canonical: 'https://cotitohn.github.io/mauricio-diaz/',
+	/** Sitio canónico elegido por Mau (10 dic 2026). Metadatos de la v2 apuntan aquí. */
+	canonicalSiteUrl: 'https://cotitohn.github.io/mauricio-diaz-v3/',
 	githubUser: 'cotitohn',
 	githubSeedFallback: 8675309,
 	bitacoraRepos: ['demos-locales', 'cotitohn.github.io'] as const,

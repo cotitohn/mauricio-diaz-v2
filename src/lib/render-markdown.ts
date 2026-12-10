@@ -30,7 +30,13 @@ export function renderLlms(copy: LandingEntry['data'], buildDate: string): strin
 	const locale = copy.locale;
 	const otherLlms = locale === 'es' ? abs('en/llms.txt') : abs('llms.txt');
 	const revision = locale === 'es' ? REVISION_ES : REVISION_EN;
+	const canonicalNotice =
+		locale === 'es'
+			? `Sitio principal (canónico): ${SITE.canonicalSiteUrl}`
+			: `Main site (canonical): ${SITE.canonicalSiteUrl}`;
 	const lines = [
+		canonicalNotice,
+		'',
 		`# ${PERSON_NAME}`,
 		'',
 		`> ${revision}`,
