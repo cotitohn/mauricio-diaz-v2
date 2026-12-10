@@ -2,19 +2,13 @@
 
 Landing personal de **Mauricio Diaz**, versión 2.0 (repositorio nuevo; la v1 no se modifica).
 
-## URL de revisión
+## Versión archivada (10 dic 2026)
 
-**https://cotitohn.github.io/mauricio-diaz-v2/**
+Mau eligió **[mauricio-diaz-v3](https://cotitohn.github.io/mauricio-diaz-v3/)** como sitio canónico. Esta v2 sigue publicada en **https://cotitohn.github.io/mauricio-diaz-v2/** para referencia, con **`noindex, follow`** en cada HTML y **`rel=canonical`** hacia la página equivalente en la v3 (`/es/`, `/en/`; la raíz apunta a `/es/` en la v3). No se genera sitemap ni `hreflang` interno de la v2.
 
-Rutas previstas: español en `/es/`, inglés en `/en/`, raíz `/` como selector de idioma. Base de despliegue: `/mauricio-diaz-v2/`.
+## URL y rutas
 
-## Fase actual: revisión humana (`noindex, follow`)
-
-Mientras Mauricio Diaz no elija una sola web canónica, la v2 se publica para revisión con **`noindex, follow`** en cada HTML. Eso evita competir en buscadores con la v1. Detalle en `docs/pendientes.md` (estrategia canónica, fase 1 y fase 2).
-
-La **página pública canónica hoy** sigue siendo la v1:
-
-**https://cotitohn.github.io/mauricio-diaz/**
+Rutas: español en `/es/`, inglés en `/en/`, raíz `/` como selector de idioma. Base de despliegue: `/mauricio-diaz-v2/`.
 
 ## Regla dura: no tocar la v1
 
@@ -39,14 +33,13 @@ npm run dev    # http://localhost:4321/mauricio-diaz-v2/
 npm run build  # salida en dist/
 ```
 
-`npm run build` ejecuta `scripts/seo-prebuild.ts` (monograma, OG 1200×630, favicon), Astro (HTML, sitemap, `llms.txt`) y `scripts/postbuild.ts` (gemelos `index.md`). Los artefactos generados en `public/` y `src/generated/` no se versionan.
+`npm run build` ejecuta `scripts/seo-prebuild.ts` (monograma, OG 1200×630, favicon), Astro (HTML, `llms.txt`) y `scripts/postbuild.ts` (gemelos `index.md`). Los artefactos generados en `public/` y `src/generated/` no se versionan.
 
-### SEO, GEO y fase `noindex`
+### SEO y GEO (archivada)
 
-- Cada HTML lleva `noindex, follow` hasta que Mau elija canónica (brief §11).
-- `robots.txt` del proyecto documenta la limitación de GitHub Pages (el host usa el robots de la raíz).
-- El sitemap se genera con `@astrojs/sitemap` e i18n, pero **no se envía** a Google/Bing en fase 1.
-- **IndexNow:** workflow `.github/workflows/indexnow.yml` con `if: false` (en seco). Activar solo tras quitar `noindex` y con OK de Mau.
+- Cada HTML lleva `noindex, follow` y `rel=canonical` hacia la v3 (`src/lib/site.ts`, `src/lib/seo.ts`).
+- `robots.txt` del proyecto documenta la limitación de GitHub Pages (el host usa el robots de la raíz); sin declaración de sitemap.
+- **IndexNow:** workflow `.github/workflows/indexnow.yml` con `if: false` (en seco).
 - Slots vacíos en `BaseLayout.astro` para códigos de Search Console y Bing.
 
 Licencias de fuentes OFL en `public/fonts/licenses/`. Tipografías en `src/assets/fonts/` (ver `docs/diseno.md`).

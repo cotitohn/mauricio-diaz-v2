@@ -68,5 +68,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-# Generado en el build; no enviar a buscadores mientras haya noindex (fase 1).
-Sitemap: https://cotitohn.github.io/mauricio-diaz-v2/sitemap-index.xml
+# Sin Sitemap: versión archivada (noindex) con canónico en mauricio-diaz-v3.

@@ -19,6 +19,7 @@ export const KNOWS_ABOUT = [
 ] as const;
 
 const ORIGIN = `${SITE.siteUrl}${SITE.basePath}`;
+const CANONICAL_ORIGIN = SITE.canonicalSiteUrl;
 
 /** URL absoluta en la v2 (path con o sin barra inicial). */
 export function abs(path: string): string {
@@ -26,16 +27,16 @@ export function abs(path: string): string {
 	return `${ORIGIN}${clean}`;
 }
 
-export const HREFLANG = [
-	{ hreflang: 'es', href: abs('es/') },
-	{ hreflang: 'en', href: abs('en/') },
-	{ hreflang: 'x-default', href: abs('') },
-] as const;
+/** URL absoluta en el sitio canónico v3 (JSON-LD, `rel=canonical`). */
+export function absCanonical(path: string): string {
+	const clean = path.startsWith('/') ? path.slice(1) : path;
+	return `${CANONICAL_ORIGIN}${clean}`;
+}
 
+/** `rel=canonical` hacia la página equivalente en la v3. */
 export function canonicalFor(locale: 'root' | 'es' | 'en'): string {
-	if (locale === 'es') return abs('es/');
-	if (locale === 'en') return abs('en/');
-	return abs('');
+	if (locale === 'en') return absCanonical('en/');
+	return absCanonical('es/');
 }
 
 export function ogLocale(locale: 'es' | 'en'): 'es_HN' | 'en_US' {

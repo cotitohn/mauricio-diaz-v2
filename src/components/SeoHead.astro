@@ -1,6 +1,4 @@
 ---
-import { HREFLANG } from '../lib/seo';
-
 interface Props {
 	title: string;
 	description: string;
@@ -9,7 +7,6 @@ interface Props {
 	ogImage: string;
 	ogAlt: string;
 	robots?: string;
-	hreflang?: boolean;
 }
 
 const {
@@ -20,7 +17,6 @@ const {
 	ogImage,
 	ogAlt,
 	robots = 'noindex, follow',
-	hreflang = true,
 } = Astro.props;
 
 const alternateLocale = ogLocale === 'en_US' ? 'es_HN' : 'en_US';
@@ -30,10 +26,6 @@ const alternateLocale = ogLocale === 'en_US' ? 'es_HN' : 'en_US';
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta name="robots" content={robots} />
-{
-	hreflang &&
-		HREFLANG.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)
-}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

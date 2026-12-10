@@ -1,5 +1,5 @@
 ---
-import { KNOWS_ABOUT, PERSON_NAME, STUDIO_NAME, abs } from '../lib/seo';
+import { KNOWS_ABOUT, PERSON_NAME, STUDIO_NAME, abs, absCanonical, canonicalFor } from '../lib/seo';
 import { SITE } from '../lib/site';
 
 interface FaqItem {
@@ -18,10 +18,10 @@ interface Props {
 
 const { kind, locale = 'es', description, jobTitle, buildDate, faq = [] } = Astro.props;
 
-const personId = abs('#person');
-const orgId = abs('#cotitohn');
-const websiteId = abs('#website');
-const pageUrl = kind === 'root' ? abs('') : abs(`${locale}/`);
+const personId = absCanonical('#person');
+const orgId = absCanonical('#cotitohn');
+const websiteId = absCanonical('#website');
+const pageUrl = kind === 'root' ? canonicalFor('root') : canonicalFor(locale);
 const image = abs('monogram.png');
 
 const person = {
@@ -31,7 +31,7 @@ const person = {
 	jobTitle,
 	description,
 	image,
-	url: abs(''),
+	url: canonicalFor('es'),
 	nationality: { '@type': 'Country', name: 'Honduras' },
 	knowsAbout: [...KNOWS_ABOUT],
 	sameAs: [SITE.linkedIn, SITE.github],
@@ -50,7 +50,7 @@ const organization = {
 const website = {
 	'@type': 'WebSite',
 	'@id': websiteId,
-	url: abs(''),
+	url: canonicalFor('es'),
 	name: PERSON_NAME,
 	inLanguage: ['es', 'en'],
 };
